@@ -1,0 +1,13 @@
+{
+  "source_filename": "王正慧片段-1.mov",
+  "source_duration_seconds": 332.533333,
+  "fps": 30,
+  "segments": [
+    {"start_frame": 2311, "end_frame": 2625, "summary": "愛神、愛人如己"},
+    {"start_frame": 3090, "end_frame": 3350, "summary": "不同信仰共同努力"},
+    {"start_frame": 5661, "end_frame": 5997, "summary": "走進社會、幫助人群"},
+    {"start_frame": 7819, "end_frame": 8365, "summary": "創校與募款的故事"},
+    {"start_frame": 9309, "end_frame": 9657, "summary": "教育理念與社會美善"}
+  ],
+  "versions": {"v1": [0, 1, 2, 3, 4], "v2": [1, 0, 2, 3, 4]}
+}
