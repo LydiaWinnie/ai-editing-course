@@ -50,37 +50,44 @@ function loadPlayer(container) {
   const restart = container.querySelector(".restart");
   const missing = container.querySelector(".missing");
   const label = container.querySelector(".missing-label");
-  const path = `assets/videos/${file}`;
-
-  label.textContent = `載入${name}…`;
-  container.querySelector(".missing-file").textContent = file;
+  const path = window.courseEmbeddedMedia?.[file] || `assets/videos/${file}`;
+  const playButton = container.querySelector(".play-video");
+  const direct = container.querySelector(".direct-video");
+  const posterFile = file.replace(".mp4", ".jpg");
+  video.poster = window.courseEmbeddedPosters?.[posterFile] || `assets/images/${posterFile}`;
   video.setAttribute("aria-label", name);
+  playButton.textContent = `▶ 播放${name}`;
+  direct.href = path;
+  missing.hidden = true;
 
-  video.addEventListener("loadedmetadata", () => {
-    missing.hidden = true;
-    video.hidden = false;
-    restart.hidden = false;
-  });
   video.addEventListener("error", () => {
-    video.hidden = true;
-    restart.hidden = true;
-    label.textContent = `${name}｜待補或無法播放`;
+    label.textContent = "影片尚未載入，請重試播放或單獨開啟影片。";
     missing.hidden = false;
+    playButton.hidden = false;
   });
+  video.addEventListener("loadedmetadata", () => { missing.hidden = true; });
   video.addEventListener("play", () => {
+    missing.hidden = true;
+    playButton.hidden = true;
     deck.querySelectorAll("video").forEach((other) => {
       if (other !== video) other.pause();
     });
   });
-  restart.addEventListener("click", async () => {
-    video.currentTime = 0;
-    try {
-      await video.play();
-    } catch {
-      video.focus();
-    }
-  });
+  video.addEventListener("ended", () => { playButton.hidden = false; });
+  function start(rewind = false) {
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_EMPTY) video.load();
+    if (rewind && video.readyState > 0) video.currentTime = 0;
+    const attempt = video.play();
+    if (attempt) attempt.catch(() => {
+      label.textContent = "請再按播放，或使用下方連結單獨開啟影片。";
+      missing.hidden = false;
+      playButton.hidden = false;
+    });
+  }
+  playButton.addEventListener("click", () => start());
+  restart.addEventListener("click", () => start(true));
   video.src = path;
+
 }
 
 function loadVisiblePlayers() {

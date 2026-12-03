@@ -396,3 +396,9 @@ a { color: #376879; text-underline-offset: .2em; }
  html:not([data-layout="slides"]) .art-layout--prompt .footnote { font-size: 14px; }
  html:not([data-layout="slides"]) .art-layout--prompt .copy-row { margin-top: 14px; }
 }
+
+/* Keep native Safari controls visible before metadata arrives. */
+.media .play-video { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:clamp(16px,1.8cqw,28px); padding:.7em 1.1em; background:#faf6ebf2; color:#704708; box-shadow:0 5px 22px #0005; white-space:nowrap; }
+.media .missing { position:absolute; left:0; right:0; bottom:42px; height:auto; padding:.5em; gap:.3em; background:#221c15ed; font-size:clamp(14px,1.2cqw,20px); }
+.media .direct-video { color:#b9d9ea; font-size:inherit; }
+.media [hidden] { display:none !important; }
